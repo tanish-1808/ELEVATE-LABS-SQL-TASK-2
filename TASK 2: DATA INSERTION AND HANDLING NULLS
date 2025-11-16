@@ -1,0 +1,75 @@
+Task 2 : Data Insertion & Handling NULLs
+
+CREATE TABLE Employees (
+    employee_id INTEGER PRIMARY KEY,
+    first_name TEXT,
+    last_name TEXT,
+    department TEXT,
+    salary REAL,
+    email TEXT
+);
+
+Insert Statements :
+
+-- Insert full data
+
+INSERT INTO Employees (employee_id, first_name, last_name, department, salary, email)
+VALUES (1, 'John', 'Doe', 'Finance', 60000, 'john.doe@gmail.com');
+
+-- Insert with NULL value (missing salary)
+
+INSERT INTO Employees (employee_id, first_name, last_name, department, salary, email)
+VALUES (2, 'Sarah', 'Mills', 'Marketing', NULL, 'sarah.mills@gmail.com');
+
+-- Insert missing email
+
+INSERT INTO Employees (employee_id, first_name, last_name, department, salary, email)
+VALUES (3, 'Liam', 'Johnson', 'IT', 72000, NULL);
+
+-- Insert using DEFAULT 
+
+INSERT INTO Employees (employee_id, first_name, last_name)
+VALUES (4, 'Ava', 'Brown');  -- department, salary, email become NULL
+
+
+UPDATE Statement :
+
+-- Update a missing salary
+
+UPDATE Employees
+SET salary = 50000
+WHERE employee_id = 2;
+
+-- Update a NULL email
+
+UPDATE Employees
+
+SET email = 'liam.johnson@gmail.com'
+WHERE employee_id = 3;
+
+-- Change a department for an employee
+
+UPDATE Employees
+SET department = 'Human Resources'
+WHERE employee_id = 1;
+
+Delete Statements :
+
+-- Delete 1 employee
+
+DELETE FROM Employees
+WHERE employee_id = 4;
+
+-- Delete records with salary still NULL
+
+DELETE FROM Employees
+WHERE salary IS NULL;
+
+
+
+
+
+
+
+
+
